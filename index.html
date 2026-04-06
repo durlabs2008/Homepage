@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+}
+
+/* Glass box */
+.box {
+  backdrop-filter: blur(15px);
+  background: rgba(0,0,0,0.4);
+  margin: 20px;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.app {
+  padding: 15px;
+  text-align: center;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
+}
+
+.app:active {
+  background: rgba(0,255,255,0.3);
+}
+
+/* Search */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <input placeholder="Search..." onkeypress="go(event)">
+</div>
+
+<div class="box grid">
+  <div class="app" onclick="openApp('https://youtube.com')">YouTube</div>
+  <div class="app" onclick="openApp('https://spotify.com')">Spotify</div>
+  <div class="app" onclick="openApp('https://netflix.com')">Netflix</div>
+  <div class="app" onclick="openApp('https://web.whatsapp.com')">WhatsApp</div>
+</div>
+
+<script>
+function openApp(url){
+  window.location.href = url;
+}
+
+function go(e){
+  if(e.key === 'Enter'){
+    window.location.href = "https://google.com/search?q=" + e.target.value;
+  }
+}
+</script>
+
+</body>
+</html>
